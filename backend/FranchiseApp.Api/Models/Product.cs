@@ -6,5 +6,5 @@ namespace FranchiseApp.Api.Models
         public int BranchId { get; set; }
         public string Name { get; set; } = "";
         public int Stock { get; set; }
-}
+    }
 }

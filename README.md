@@ -76,7 +76,7 @@ El proyecto ya incluye la migración inicial, así que con `dotnet ef database u
 Si se cambia algún modelo, se crea una nueva migración y se aplica (desde `backend/FranchiseApp.Api`):
 
 ```bash
-dotnet ef migrations add NombreDelCambio
+dotnet ef migrations add -NombreDelCambio-
 dotnet ef database update
 ```
 
@@ -96,7 +96,7 @@ franchise-app/
     └── App.jsx        Decide qué pantalla mostrar
 ```
 
-El frontend le pide los datos a la API, la API valida la información y la guarda o la consulta en SQL Server usando Entity Framework. Es una estructura simple, acorde al tamaño del proyecto.
+El frontend le pide los datos a la API, la API valida la información y la guarda o la consulta en SQL Server usando Entity Framework.
 
 Durante el desarrollo, Vite redirige las peticiones que empiezan por `/api` al backend (se configura en `frontend/vite.config.js`).
 

@@ -1,31 +1,34 @@
-import { useEffect, useState } from 'react'
-import { request } from '../api'
+import { useEffect, useState } from "react";
+import { request } from "../api";
 
 export default function FranchisesPage({ onSelect }) {
-  const [franchises, setFranchises] = useState([])
-  const [name, setName] = useState('')
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [franchises, setFranchises] = useState([]);
+  const [name, setName] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   useEffect(() => {
-    request('/franchises')
+    request("/franchises")
       .then(setFranchises)
       .catch((err) => setError(err.message))
-      .finally(() => setLoading(false))
-  }, [])
+      .finally(() => setLoading(false));
+  }, []);
 
   async function handleSubmit(event) {
-    event.preventDefault()
-    setError('')
+    event.preventDefault();
+    setError("");
+    setSuccess("");
     try {
-      const created = await request('/franchises', {
-        method: 'POST',
+      const created = await request("/franchises", {
+        method: "POST",
         body: JSON.stringify({ name }),
-      })
-      setFranchises([...franchises, created])
-      setName('')
+      });
+      setFranchises([...franchises, created]);
+      setSuccess(`Franchise "${created.name}" created.`);
+      setName("");
     } catch (err) {
-      setError(err.message)
+      setError(err.message);
     }
   }
 
@@ -33,11 +36,18 @@ export default function FranchisesPage({ onSelect }) {
     <section>
       <h2>Franchises</h2>
       <form onSubmit={handleSubmit}>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Franchise name" />
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Franchise name"
+        />
         <button type="submit">Create</button>
       </form>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      {loading ? <p>Loading...</p> : (
+      {error && <p style={{ color: "red" }}>{error}</p>}
+      {success && <p style={{ color: "green" }}>{success}</p>}
+      {loading ? (
+        <p>Loading...</p>
+      ) : (
         <ul>
           {franchises.map((f) => (
             <li key={f.id}>
@@ -47,5 +57,5 @@ export default function FranchisesPage({ onSelect }) {
         </ul>
       )}
     </section>
-  )
+  );
 }
