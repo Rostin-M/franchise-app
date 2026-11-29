@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace FranchiseApp.Api.Controllers
 {
     [ApiController]
-    [Route("api/franchises")]
+    [Route("api/franchises")]   
     public class FranchisesController : ControllerBase
     {
         private readonly AppDbContext _db;
