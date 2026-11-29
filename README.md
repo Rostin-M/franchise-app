@@ -76,8 +76,19 @@ El proyecto ya incluye la migración inicial, así que con `dotnet ef database u
 Si se cambia algún modelo, se crea una nueva migración y se aplica (desde `backend/FranchiseApp.Api`):
 
 ```bash
-dotnet ef migrations add -NombreDelCambio-
+dotnet ef migrations add NombreDelCambio
 dotnet ef database update
+```
+
+## Pruebas
+
+Hay pruebas unitarias para algunas reglas de la API: nombre repetido, sucursal que no existe y actualización de stock. Usan una base de datos en memoria, así que no tocan SQL Server.
+
+Con el backend apagado, desde la carpeta principal:
+
+```bash
+cd backend/FranchiseApp.Tests
+dotnet test
 ```
 
 ## Cómo está organizado
@@ -90,6 +101,7 @@ franchise-app/
 │   ├── Dtos/          Datos que se pueden enviar y sus validaciones
 │   ├── Data/          Conexión con la base de datos
 │   └── Migrations/    Historial de cambios de la base de datos
+├── backend/FranchiseApp.Tests/   Pruebas unitarias
 └── frontend/src/
     ├── pages/         Una pantalla para franquicias, sucursales y productos
     ├── api.js         Función para llamar a la API y manejar errores
