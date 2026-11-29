@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { request } from '../api'
 
-export default function BranchesPage({ franchise, onBack }) {
+export default function BranchesPage({ franchise, onSelect, onBack }) {
   const [branches, setBranches] = useState([])
   const [name, setName] = useState('')
   const [loading, setLoading] = useState(true)
@@ -39,7 +39,7 @@ export default function BranchesPage({ franchise, onBack }) {
       </form>
       {error && <p style={{ color: 'red' }}>{error}</p>}
       {loading ? <p>Loading...</p> : (
-        <ul>{branches.map((b) => <li key={b.id}>{b.name}</li>)}</ul>
+        <ul>{branches.map((b) => <li key={b.id}><button onClick={() => onSelect(b)}>{b.name}</button></li>)}</ul>
       )}
     </section>
   )
