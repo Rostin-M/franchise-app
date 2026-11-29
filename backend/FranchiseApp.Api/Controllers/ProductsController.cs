@@ -36,10 +36,17 @@ namespace FranchiseApp.Api.Controllers
                 return NotFound($"Branch with ID {branchId} not found.");
             }
 
+            var name = request.Name.Trim();
+
+            if (await _db.Products.AnyAsync(p => p.BranchId == branchId && p.Name == name))
+            {
+                return Conflict(new { errors = new { Name = new[] { "This name already exists." } } });
+            }
+
             var product = new Product
             {
                 BranchId = branchId,
-                Name = request.Name.Trim(),
+                Name = name,
                 Stock = request.Stock!.Value
             };
             _db.Products.Add(product);
@@ -60,7 +67,5 @@ namespace FranchiseApp.Api.Controllers
             await _db.SaveChangesAsync();
             return product;
         }
-            
-
     }
 }

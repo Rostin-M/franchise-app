@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace FranchiseApp.Api.Controllers
 {
     [ApiController]
-    [Route("api/franchises")]   
+    [Route("api/franchises")]
     public class FranchisesController : ControllerBase
     {
         private readonly AppDbContext _db;
@@ -26,10 +26,14 @@ namespace FranchiseApp.Api.Controllers
         [HttpPost]
         public async Task<ActionResult<Franchise>> Create(CreateFranchiseRequest request)
         {
-            var franchise = new Franchise
+            var name = request.Name.Trim();
+
+            if (await _db.Franchises.AnyAsync(f => f.Name == name))
             {
-                Name = request.Name.Trim()
-            };
+                return Conflict(new { errors = new { Name = new[] { "This name already exists." } } });
+            }
+
+            var franchise = new Franchise { Name = name };
             _db.Franchises.Add(franchise);
             await _db.SaveChangesAsync();
             return Created($"/api/franchises/{franchise.Id}", franchise);

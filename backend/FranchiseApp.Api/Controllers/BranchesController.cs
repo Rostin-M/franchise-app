@@ -20,16 +20,14 @@ namespace FranchiseApp.Api.Controllers
         [HttpGet]
         public async Task<ActionResult<List<Branch>>> GetAll(int franchiseId)
         {
-
             if (!await _db.Franchises.AnyAsync(f => f.Id == franchiseId))
             {
                 return NotFound();
             }
 
-            var branches = await _db.Branches
+            return await _db.Branches
                 .Where(b => b.FranchiseId == franchiseId)
                 .ToListAsync();
-            return branches;
         }
 
         [HttpPost]
@@ -40,11 +38,14 @@ namespace FranchiseApp.Api.Controllers
                 return NotFound();
             }
 
-            var branch = new Branch
+            var name = request.Name.Trim();
+
+            if (await _db.Branches.AnyAsync(b => b.FranchiseId == franchiseId && b.Name == name))
             {
-                FranchiseId = franchiseId,
-                Name = request.Name.Trim()
-            };
+                return Conflict(new { errors = new { Name = new[] { "This name already exists." } } });
+            }
+
+            var branch = new Branch { FranchiseId = franchiseId, Name = name };
             _db.Branches.Add(branch);
             await _db.SaveChangesAsync();
             return Created($"/api/franchises/{franchiseId}/branches/{branch.Id}", branch);

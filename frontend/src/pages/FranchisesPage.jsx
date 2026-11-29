@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { request } from '../api'
 
-export default function FranchisesPage() {
+export default function FranchisesPage({ onSelect }) {
   const [franchises, setFranchises] = useState([])
   const [name, setName] = useState('')
   const [loading, setLoading] = useState(true)
@@ -38,7 +38,13 @@ export default function FranchisesPage() {
       </form>
       {error && <p style={{ color: 'red' }}>{error}</p>}
       {loading ? <p>Loading...</p> : (
-        <ul>{franchises.map((f) => <li key={f.id}>{f.name}</li>)}</ul>
+        <ul>
+          {franchises.map((f) => (
+            <li key={f.id}>
+              <button onClick={() => onSelect(f)}>{f.name}</button>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   )
